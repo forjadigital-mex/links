@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Forja Digital — Portafolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080808;
+    --orange: #ff5c1a;
+    --orange2: #ff8c4a;
+    --white: #f8f6f1;
+    --card: #111111;
+    --border: #1e1e1e;
+    --mid: #555;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Instrument Sans', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem 1.2rem 4rem;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Fondo con puntos */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,92,26,0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+
+  /* Glow de fondo */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(255,92,26,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 480px;
+    position: relative; z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo-mark {
+    width: 72px; height: 72px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-mark::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,92,26,0.15) 0%, transparent 60%);
+  }
+
+  .logo-mark svg {
+    width: 44px; height: 44px;
+    position: relative; z-index: 1;
+  }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+
+  .brand-name span { color: var(--orange); }
+
+  .brand-tag {
+    font-size: 0.75rem;
+    color: var(--mid);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .brand-desc {
+    font-size: 0.88rem;
+    color: rgba(248,246,241,0.5);
+    text-align: center;
+    line-height: 1.6;
+    max-width: 320px;
+    font-weight: 300;
+  }
+
+  /* ── CONTACTO RÁPIDO ── */
+  .contact-row {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    width: 100%;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+
+  .contact-btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.7rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+
+  .contact-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  .contact-wa { background: #25D366; color: white; }
+  .contact-ig { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white; }
+  .contact-mail { background: var(--card); border: 1px solid var(--border); color: var(--white); }
+
+  /* ── SECCIÓN LABEL ── */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    width: 100%;
+    display: flex; align-items: center; gap: 0.8rem;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .section-label::after {
+    content: ''; flex: 1;
+    height: 1px; background: var(--border);
+  }
+
+  /* ── LINKS ── */
+  .links { width: 100%; display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--white);
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .link-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    border-radius: 3px 0 0 3px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .link-card:hover {
+    border-color: rgba(255,92,26,0.3);
+    transform: translateX(4px);
+    background: #161616;
+  }
+
+  .link-card:hover::before { opacity: 1; }
+
+  /* Colores únicos por card */
+  .link-card.c-barberia::before { background: #c9a84c; }
+  .link-card.c-gym::before { background: #c8ff00; }
+  .link-card.c-taqueria::before { background: #e67e22; }
+  .link-card.c-burguer::before { background: #f5c518; }
+  .link-card.c-michoacana::before { background: #e91e8c; }
+  .link-card.c-dulcevilla::before { background: #a855f7; }
+  .link-card.c-pizza::before { background: #e74c3c; }
+  .link-card.c-boutique::before { background: #b8946a; }
+
+  .link-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  /* Fondos únicos por ícono */
+  .c-barberia .link-icon { background: rgba(201,168,76,0.1); }
+  .c-gym .link-icon { background: rgba(200,255,0,0.08); }
+  .c-taqueria .link-icon { background: rgba(230,126,34,0.1); }
+  .c-burguer .link-icon { background: rgba(245,197,24,0.1); }
+  .c-michoacana .link-icon { background: rgba(233,30,140,0.1); }
+  .c-dulcevilla .link-icon { background: rgba(168,85,247,0.1); }
+  .c-pizza .link-icon { background: rgba(231,76,60,0.1); }
+  .c-boutique .link-icon { background: rgba(184,148,106,0.1); }
+
+  .link-text { flex: 1; }
+
+  .link-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.15rem;
+  }
+
+  .link-sub {
+    font-size: 0.72rem;
+    color: var(--mid);
+    font-weight: 400;
+  }
+
+  .link-arrow {
+    font-size: 0.9rem;
+    color: var(--mid);
+    transition: color 0.2s, transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .link-card:hover .link-arrow {
+    color: var(--orange);
+    transform: translateX(3px);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 3rem;
+    text-align: center;
+    animation: fadeUp 0.6s ease 0.8s both;
+  }
+
+  .footer p {
+    font-size: 0.72rem;
+    color: rgba(248,246,241,0.2);
+    letter-spacing: 1px;
+  }
+
+  .footer span { color: var(--orange); }
+
+  /* Número de teléfono grande */
+  .phone-section {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin-top: 2rem;
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: fadeUp 0.6s ease 0.7s both;
+  }
+
+  .phone-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.3rem;
+  }
+
+  .phone-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--white);
+  }
+
+  .phone-cta {
+    background: var(--orange);
+    color: var(--white);
+    padding: 0.55rem 1.2rem;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .phone-cta:hover { background: var(--orange2); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Delay escalonado para los links */
+  .link-card:nth-child(1) { animation-delay: 0.25s; }
+  .link-card:nth-child(2) { animation-delay: 0.32s; }
+  .link-card:nth-child(3) { animation-delay: 0.39s; }
+  .link-card:nth-child(4) { animation-delay: 0.46s; }
+  .link-card:nth-child(5) { animation-delay: 0.53s; }
+  .link-card:nth-child(6) { animation-delay: 0.60s; }
+  .link-card:nth-child(7) { animation-delay: 0.67s; }
+  .link-card:nth-child(8) { animation-delay: 0.74s; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-mark">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="55" width="60" height="18" fill="#ff5c1a"/>
+        <rect x="28" y="38" width="44" height="20" fill="#ff5c1a" opacity="0.75"/>
+        <rect x="36" y="28" width="28" height="14" fill="#ff5c1a" opacity="0.5"/>
+        <circle cx="72" cy="26" r="3" fill="#ff8c4a"/>
+        <circle cx="80" cy="20" r="2" fill="#ff8c4a" opacity="0.7"/>
+        <circle cx="78" cy="32" r="1.5" fill="#ff8c4a" opacity="0.5"/>
+        <rect x="25" y="70" width="14" height="8" fill="#cc4810"/>
+        <rect x="61" y="70" width="14" height="8" fill="#cc4810"/>
+      </svg>
+    </div>
+    <div class="brand-name">FORJA <span>DIGITAL</span></div>
+    <div class="brand-tag">Diseño web · Monterrey</div>
+    <div class="brand-desc">Páginas web profesionales para negocios locales. Entrega rápida y soporte incluido.</div>
+  </div>
+
+  <!-- CONTACTO RÁPIDO -->
+  <div class="contact-row">
+    <a href="https://wa.me/528132341722" class="contact-btn contact-wa" target="_blank">
+      💬 WhatsApp
+    </a>
+    <a href="https://instagram.com/forjadigital" class="contact-btn contact-ig" target="_blank">
+      📸 Instagram
+    </a>
+    <a href="mailto:forj4.digit4l@gmail.com" class="contact-btn contact-mail">
+      ✉️ Correo
+    </a>
+  </div>
+
+  <!-- DEMOS -->
+  <div class="section-label">Portafolio de demos</div>
+
+  <div class="links">
+    <a href="https://forjadigital-mex.github.io/barberia-reyes-demo/barberia-reyes.html" class="link-card c-barberia" target="_blank">
+      <div class="link-icon">✂️</div>
+      <div class="link-text">
+        <div class="link-title">Barbería Reyes</div>
+        <div class="link-sub">Servicios · Galería · WhatsApp</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <a href="https://forjadigital-mex.github.io/Gym-demo/gym-elite.html" class="link-card c-gym" target="_blank">
+      <div class="link-icon">🏋️</div>
+      <div class="link-text">
+        <div class="link-title">Elite Fitness</div>
+        <div class="link-sub">Gym · Membresías · Formulario</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <a href="https://forjadigital-mex.github.io/lafogata-demo/restaurante-la-fogata.html" class="link-card c-taqueria" target="_blank">
+      <div class="link-icon">🌮</div>
+      <div class="link-text">
+        <div class="link-title">La Fogata</div>
+        <div class="link-sub">Taquería · Menú · Pedidos WhatsApp</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <a href="https://forjadigital-mex.github.io/Donburguer-demo/don-burguer.html" class="link-card c-burguer" target="_blank">
+      <div class="link-icon">🍔</div>
+      <div class="link-text">
+        <div class="link-title">Don Burguer</div>
+        <div class="link-sub">Hamburguesas · Carrito · Domicilio</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <a href="https://forjadigital-mex.github.io/Michoacana-demo/la-michoacana.html" class="link-card c-michoacana" target="_blank">
+      <div class="link-icon">🍦</div>
+      <div class="link-text">
+        <div class="link-title">La Michoacana</div>
+        <div class="link-sub">Nieves · Elotes · Aguas · Snacks</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <a href="https://forjadigital-mex.github.io/dulcevilla-demo/dulcevilla.html" class="link-card c-dulcevilla" target="_blank">
+      <div class="link-icon">🍭</div>
+      <div class="link-text">
+        <div class="link-title">Dulcevilla</div>
+        <div class="link-sub">Dulcería · Artículos de fiesta</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <a href="https://forjadigital-mex.github.io/frattelos-demo/frattelos.html" class="link-card c-pizza" target="_blank">
+      <div class="link-icon">🍕</div>
+      <div class="link-text">
+        <div class="link-title">Frattelos Pizza</div>
+        <div class="link-sub">Pizzería · Menú · Pedidos</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <a href="https://forjadigital-mex.github.io/boutique-demo/boutique.html" class="link-card c-boutique" target="_blank">
+      <div class="link-icon">👗</div>
+      <div class="link-text">
+        <div class="link-title">Boutique</div>
+        <div class="link-sub">Ropa · Accesorios · Catálogo</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- TELÉFONO -->
+  <div class="phone-section">
+    <div>
+      <div class="phone-label">Cotización gratis</div>
+      <div class="phone-num">813 234 1722</div>
+    </div>
+    <a href="https://wa.me/528132341722" class="phone-cta" target="_blank">Escribir →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© 2024 <span>Forja Digital</span> · Monterrey, N.L.</p>
+  </div>
+
+</div>
+</body>
+</html>
